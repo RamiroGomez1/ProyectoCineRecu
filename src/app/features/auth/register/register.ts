@@ -79,7 +79,7 @@ export class RegisterComponent {
       }, 2000);
 
     } catch (error: any) {
-      this.errorMessage.set(error.message || 'Error al registrarse');
+        this.errorMessage.set(this.authService.traducirError(error.message || ''));
     } finally {
       this.isLoading.set(false);
     }
