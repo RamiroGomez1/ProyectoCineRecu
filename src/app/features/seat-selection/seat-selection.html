@@ -1,8 +1,10 @@
 <div class="sala-container">
-  <a [routerLink]="['/pelicula', funcion()?.pelicula_id]" class="btn-back">⬅ Volver a Detalle</a>
+  <a [routerLink]="['/pelicula', funcion()?.pelicula_id]" class="btn-back">← Volver a Detalle</a>
 
   @if (cargando()) {
     <p>Cargando sala...</p>
+  } @else if (!funcion() || funcionNoDisponible()) {
+    <p class="subtitle">Esta función ya no está disponible para la venta.</p>
   } @else {
     <h2>{{ funcion()?.peliculas?.titulo }}</h2>
     <p class="subtitle">{{ funcion()?.sala }} • {{ funcion()?.formato }} • {{ funcion()?.idioma }}</p>
@@ -47,7 +49,7 @@
   }
 </div>
 
-    <!-- BARRA INFERIOR DE RESUMEN -->
+    <!-- resumen de la compra -->
     <div class="summary-card">
       <div>
         <p>Butacas seleccionadas: <strong>{{ asientosSeleccionados().length }}</strong> 

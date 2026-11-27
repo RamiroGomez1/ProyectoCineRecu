@@ -28,7 +28,7 @@ export class CuponesService {
     }
 
     if (!usuario) {
-      return { valido: false, porcentaje: 0, mensaje: 'Debes registrarte para usar este cupón.' };
+      return { valido: false, porcentaje: 0, mensaje: 'Tenés que registrarte para usar este cupón.' };
     }
 
     const porcentaje = Number(cupon.porcentaje);

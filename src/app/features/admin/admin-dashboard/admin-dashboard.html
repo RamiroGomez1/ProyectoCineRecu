@@ -125,7 +125,7 @@
           <div class="form-group">
             <label>Seleccionar Película *</label>
             <select formControlName="peliculaId" (change)="onPeliculaChange($event)">
-              <option value disabled selected>-- Elige una película --</option>
+              <option value disabled selected>-- Elegí una película --</option>
               @for (peli of listaPeliculas(); track peli.id) {
                 <option [value]="peli.id">{{ peli.titulo }}</option>
               }
@@ -202,7 +202,7 @@
                 }
               </div>
             } @else {
-              <small class="help-text">Selecciona una película para ver sus formatos disponibles.</small>
+              <small class="help-text">Elegí una película para ver sus formatos disponibles.</small>
             }
           </div>
 
@@ -218,7 +218,7 @@
                 }
               </div>
             } @else {
-              <small class="help-text">Selecciona una película para ver sus idiomas disponibles.</small>
+              <small class="help-text">Elegí una película para ver sus idiomas disponibles.</small>
             }
           </div>
 

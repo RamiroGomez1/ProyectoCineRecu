@@ -7,6 +7,7 @@ import { Usuario } from '../../core/models/usuario.interface';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FidelizacionService } from '../../core/services/fidelizacion.service';
 import { ModalService } from '../../core/services/modal.service';
+import { fechaNoFutura } from '../auth/register/register';
 
 @Component({
   selector: 'app-perfil',
@@ -31,12 +32,13 @@ export class PerfilComponent implements OnInit {
   compras = signal<any[]>([]);
   canjes = signal<any[]>([]);
 
+  fechaMaxima = new Date().toLocaleDateString('en-CA');
   tiposSangreDisponibles = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', '0+', '0-'];
 
   perfilForm = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(2)]],
     apellido: ['', [Validators.required, Validators.minLength(2)]],
-    fechaNacimiento: ['', Validators.required],
+    fechaNacimiento: ['', [Validators.required, fechaNoFutura]],
     tipoSangre: ['', Validators.required],
     colorOjos: ['', Validators.required],
     diasVacaciones: [0, [Validators.required, Validators.min(0), Validators.max(365)]]
@@ -149,7 +151,7 @@ export class PerfilComponent implements OnInit {
     const userAuth = this.authService.currentUser();
 
     if (!userAuth) {
-      this.mensajeError.set('Debes iniciar sesión para actualizar los datos.');
+      this.mensajeError.set('Tenés que iniciar sesión para actualizar los datos.');
       this.guardando.set(false);
       return;
     }
@@ -185,7 +187,7 @@ export class PerfilComponent implements OnInit {
       });
     } catch (err: any) {
       console.error('Error al actualizar perfil:', err);
-      this.mensajeError.set(`Error al guardar: ${err.message || 'Intente más tarde.'}`);
+      this.mensajeError.set(`Error al guardar: ${err.message || 'Intentá más tarde.'}`);
     } finally {
       this.guardando.set(false);
     }

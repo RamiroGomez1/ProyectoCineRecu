@@ -43,6 +43,13 @@ export class SeatSelectionComponent implements OnInit, OnDestroy {
   asientosSeleccionados = signal<Butaca[]>([]);
   puntosEntrada = signal<number>(0);
 
+  // si la funcion ya empezo o la pelicula todavia no tiene la venta abierta no se puede comprar
+  funcionNoDisponible = computed(() => {
+    const fun = this.funcion();
+    if (!fun) return true;
+    return new Date(fun.fecha_hora).getTime() < Date.now() || !this.peliculaService.ventaAbierta(fun.peliculas);
+  });
+
   private canalRealtime: RealtimeChannel | null = null;
 
   asientosIdsTexto = computed(() => {
@@ -194,6 +201,13 @@ export class SeatSelectionComponent implements OnInit, OnDestroy {
         .contains('asientos', [butaca.id]);
 
     } else {
+      // por si otra persona la agarro justo antes de que llegue el aviso en tiempo real
+      if (await this.butacaOcupada(funcionId, butaca.id)) {
+        this.modal.avisar(`La butaca ${butaca.id} ya fue elegida por otra persona.`);
+        await this.recargarOcupacion(funcionId);
+        return;
+      }
+
       butaca.estado = 'seleccionada';
       this.asientosSeleccionados.update(list => [...list, butaca]);
 
@@ -214,9 +228,21 @@ export class SeatSelectionComponent implements OnInit, OnDestroy {
     }
   }
 
+  async butacaOcupada(fId: string, butacaId: string): Promise<boolean> {
+    const { data } = await this.supabase
+      .from('reservas')
+      .select('estado, fecha_compra')
+      .eq('funcion_id', fId)
+      .neq('estado', 'cancelada')
+      .contains('asientos', [butacaId]);
+
+    const limiteBloqueo = Date.now() - 15 * 60000;
+    return (data || []).some(r => r.estado !== 'bloqueada' || new Date(r.fecha_compra).getTime() >= limiteBloqueo);
+  }
+
   continuarACandyBar() {
     if (this.asientosSeleccionados().length === 0) {
-      this.modal.avisar('Debes seleccionar al menos una butaca.');
+      this.modal.avisar('Tenés que elegir al menos una butaca.');
       return;
     }
 

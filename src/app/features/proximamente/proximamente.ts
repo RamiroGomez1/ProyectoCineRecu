@@ -52,7 +52,7 @@ export class ProximamenteComponent implements OnInit {
     const usuario = this.authService.currentUserData();
     
     if (!usuario) {
-      this.modal.avisar('Debés iniciar sesión para activar alertas.');
+      this.modal.avisar('Tenés que iniciar sesión para activar alertas.');
       return;
     }
 

@@ -213,7 +213,8 @@ export class ResumenComponent implements OnInit {
             funcion_id: data.funcion_id,
             usuario_id: user?.id || null,
             asientos: data.asientos,
-            total_pagar: total,
+            // el saldo a favor es un medio de pago mas, asi si cancela se le devuelve todo
+            total_pagar: total + descuentoSaldoUsado,
             qr_codigo: qrCodigo,
             estado: 'confirmada',
             fecha_compra: new Date().toISOString(),

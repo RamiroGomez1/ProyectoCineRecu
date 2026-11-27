@@ -79,10 +79,10 @@
 
       <div class="form-group">
         <label for="fechaNacimiento">Fecha de nacimiento</label>
-        <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento">
+        <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" [max]="fechaMaxima">
         @if (registerForm.controls.fechaNacimiento.invalid && registerForm.controls.fechaNacimiento.touched) {
           <small style="color: #e74c3c; display: block; text-align: left; margin-top: 0.3rem; font-size: 0.8rem;">
-            La fecha de nacimiento es obligatoria.
+            Ingresá una fecha de nacimiento válida.
           </small>
         }
       </div>

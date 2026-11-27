@@ -20,6 +20,6 @@ export const authAdminGuard: CanActivateFn = async (route, state) => {
     return true;
   }
 
-  console.log("Debes tener rol admin para acceder a esta ruta");
+  console.log("Tenés que tener rol admin para acceder a esta ruta");
   return router.createUrlTree(['/home']);
 };

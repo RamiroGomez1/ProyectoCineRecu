@@ -64,7 +64,8 @@ async cargarPeliculaYResenas(id: string) {
     this.resenas.set(datosResenas.resenas);
     this.promedioResenas.set(datosResenas.promedio);
 
-    const ahora = new Date().toISOString();
+    // fecha_hora se guarda sin zona horaria, asi que comparamos con la hora local (no con UTC)
+    const ahora = new Date().toLocaleString('sv-SE').replace(' ', 'T');
 
     const { data: funcionesData } = await this.supabase
       .from('funciones')
@@ -94,13 +95,18 @@ async cargarPeliculaYResenas(id: string) {
     const peli = this.pelicula();
 
     if (!user) {
-      this.modal.avisar('Debes iniciar sesión para dejar una reseña.');
+      this.modal.avisar('Tenés que iniciar sesión para dejar una reseña.');
       this.router.navigate(['/login']);
       return;
     }
 
+    if (this.resenas().some(r => r.user_id === user.id)) {
+      this.modal.avisar('Ya dejaste una reseña para esta película.');
+      return;
+    }
+
     if (!this.nuevoComentario().trim()) {
-      this.modal.avisar('Por favor escribe un comentario.');
+      this.modal.avisar('Escribí un comentario.');
       return;
     }
 

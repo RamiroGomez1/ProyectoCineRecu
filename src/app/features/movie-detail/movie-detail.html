@@ -1,5 +1,5 @@
 <div class="detail-container">
-  <a routerLink="/home" class="btn-back">⬅ Volver a Cartelera</a>
+  <a routerLink="/home" class="btn-back">← Volver a Cartelera</a>
 
   @if (cargando()) {
     <p>Cargando detalles de la película...</p>
@@ -15,7 +15,7 @@
         <h1>{{ pelicula().titulo }}</h1>
         
         <div class="rating">
-          ⭐ {{ promedioResenas() }} / 5.0 
+          ★ {{ promedioResenas() }} / 5.0 
           <small style="color: #8c8c9e; font-size: 0.85rem; font-weight: normal;">({{ resenas().length }} reseñas)</small>
         </div>
 
@@ -88,16 +88,16 @@
         <div class="rating-input-row">
           <label>Estrellas:</label>
           <select [ngModel]="nuevaPuntuacion()" (ngModelChange)="nuevaPuntuacion.set(+$event)">
-            <option [value]="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
-            <option [value]="4">⭐⭐⭐⭐ (4 - Muy buena)</option>
-            <option [value]="3">⭐⭐⭐ (3 - Buena)</option>
-            <option [value]="2">⭐⭐ (2 - Regular)</option>
-            <option [value]="1">⭐ (1 - Mala)</option>
+            <option [value]="5">★★★★★ (5 - Excelente)</option>
+            <option [value]="4">★★★★ (4 - Muy buena)</option>
+            <option [value]="3">★★★ (3 - Buena)</option>
+            <option [value]="2">★★ (2 - Regular)</option>
+            <option [value]="1">★ (1 - Mala)</option>
           </select>
         </div>
 
         <textarea 
-          placeholder="Escribe un comentario corto sobre la película..." 
+          placeholder="Escribí un comentario corto sobre la película..." 
           maxlength="200"
           [ngModel]="nuevoComentario()" 
           (ngModelChange)="nuevoComentario.set($event)">
@@ -118,7 +118,7 @@
             <div class="resena-header">
               <span class="resena-stars">
                 @for (s of [1,2,3,4,5]; track s) {
-                  {{ s <= r.puntuacion ? '⭐' : '☆' }}
+                  {{ s <= r.puntuacion ? '★' : '☆' }}
                 }
               </span>
               <span class="resena-date">{{ r.created_at | date:'dd/MM/yyyy' }}</span>

@@ -19,7 +19,8 @@
               "canvg",
               "raf",
               "rgbcolor",
-              "core-js"
+              "core-js",
+              "jsqr"
             ],
             "outputPath": "dist/cine",
             "index": "src/index.html",

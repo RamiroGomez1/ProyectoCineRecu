@@ -2,6 +2,7 @@ import { Component, ElementRef, inject, OnDestroy, signal, viewChild } from '@an
 import { SupabaseService } from '../../core/services/supabase.service';
 import { AuditoriaService } from '../../core/services/auditoria.service';
 import { AuthService } from '../../core/services/auth.service';
+import jsQR from 'jsqr';
 
 @Component({
   selector: 'app-qr-scanner',
@@ -27,9 +28,8 @@ export class QrScannerComponent implements OnDestroy {
   private intervalo: any = null;
 
   async iniciarCamara() {
-    // BarcodeDetector lo trae el navegador (Chrome en Android), no hace falta otra libreria
-    if (!('BarcodeDetector' in window)) {
-      this.mensajeValidacion.set({ texto: 'Este navegador no puede leer QR con la cámara. Usá Chrome en el celular o ingresá el código a mano.', tipo: 'error' });
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.mensajeValidacion.set({ texto: 'Este navegador no permite usar la cámara. Ingresá el código a mano.', tipo: 'error' });
       return;
     }
 
@@ -49,12 +49,22 @@ export class QrScannerComponent implements OnDestroy {
       video.srcObject = this.stream;
       video.play();
 
-      const detector = new (window as any).BarcodeDetector({ formats: ['qr_code'] });
-      this.intervalo = setInterval(async () => {
-        const codigos = await detector.detect(video).catch(() => []);
-        if (codigos.length > 0) {
+      // cada medio segundo copiamos el cuadro del video a un canvas y jsQR busca el codigo
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+
+      this.intervalo = setInterval(() => {
+        if (video.readyState !== video.HAVE_ENOUGH_DATA) return;
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imagen = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const codigo = jsQR(imagen.data, imagen.width, imagen.height);
+
+        if (codigo?.data) {
           this.detenerCamara();
-          this.procesarCodigo(codigos[0].rawValue);
+          this.procesarCodigo(codigo.data);
         }
       }, 500);
     });

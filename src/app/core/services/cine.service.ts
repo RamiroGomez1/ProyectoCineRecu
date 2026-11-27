@@ -127,13 +127,12 @@ export class CineService {
 
   // funciones que todavia no pasaron, para mostrarlas en el admin
   async obtenerFuncionesProgramadas() {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
+    const hoy = new Date().toLocaleDateString('en-CA');
 
     const { data, error } = await this.supabase
       .from('funciones')
       .select('*, peliculas(titulo)')
-      .gte('fecha_hora', hoy.toISOString())
+      .gte('fecha_hora', hoy)
       .order('fecha_hora', { ascending: true });
 
     if (error) {

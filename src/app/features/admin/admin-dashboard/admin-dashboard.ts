@@ -217,12 +217,12 @@ export class AdminDashboardComponent implements OnInit {
     if (this.peliculaForm.invalid) return;
 
     if (this.formatosSeleccionadosPelicula().length === 0) {
-      this.modal.avisar('Debes seleccionar al menos un formato para la película.');
+      this.modal.avisar('Tenés que elegir al menos un formato para la película.');
       return;
     }
 
     if (this.idiomasSeleccionadosPelicula().length === 0) {
-      this.modal.avisar('Debes seleccionar al menos un idioma para la película.');
+      this.modal.avisar('Tenés que elegir al menos un idioma para la película.');
       return;
     }
 
@@ -339,7 +339,7 @@ export class AdminDashboardComponent implements OnInit {
     this.listaPeliculas.update(lista => lista.map(p => p.id === peli.id ? { ...p, precio_base: nuevoPrecio } : p));
   }
 
-  fechaMinima = new Date().toISOString().slice(0, 10);
+  fechaMinima = new Date().toLocaleDateString('en-CA'); // yyyy-mm-dd en hora local
 
   // arma la lista de fechas entre desde y hasta que caen en los dias elegidos
   armarFechas(desde: string, hasta: string, hora: string): string[] {
@@ -361,7 +361,7 @@ export class AdminDashboardComponent implements OnInit {
 
   async programarFuncion() {
     if (this.funcionForm.invalid) {
-      this.modal.avisar('Completa todos los campos obligatorios de la función.');
+      this.modal.avisar('Completá todos los campos obligatorios de la función.');
       return;
     }
 
@@ -477,7 +477,7 @@ editarProducto(prod: ProductoCandyBar) {
     categoria: prod.categoria,
     esCombo: prod.esCombo,
     costoEnPuntos: prod.costoEnPuntos ?? 0,
-    imagenUrl: prod.imagenUrl
+    imagenUrl: prod.imagenUrl === 'icons/sin-portada.svg' ? '' : prod.imagenUrl
   });
 }
 
@@ -544,7 +544,7 @@ async guardarProductoCandy() {
 }
 
 async eliminarProductoCandy(id: string) {
-  if (!(await this.modal.confirmar('¿Deseas eliminar este producto del Candy Bar?'))) return;
+  if (!(await this.modal.confirmar('¿Eliminar este producto del Candy Bar?'))) return;
   const prod = this.listaProductosCandy().find(p => p.id === id);
   const res = await this.productoService.eliminarProducto(id);
   if (res.exito) {

@@ -1,6 +1,6 @@
 <div class="perfil-container">
   <div class="perfil-header">
-    <a routerLink="/home" class="btn-back">⬅ Volver a Cartelera</a>
+    <a routerLink="/home" class="btn-back">← Volver a Cartelera</a>
     <div class="header-titles">
       <h2>Mi Perfil</h2>
       <p class="subtitle">Gestiona tu información personal y revisa tus beneficios de cine.</p>
@@ -15,7 +15,7 @@
       <div class="status-summary-grid">
         <div class="stat-card points">
           <span class="stat-label">Puntos de Fidelidad</span>
-          <strong class="stat-val">⭐ {{ usuario()?.puntosFidelidad }}</strong>
+          <strong class="stat-val">{{ usuario()?.puntosFidelidad }}</strong>
           <small>Canjeables por entradas y candy bar</small>
         </div>
 
@@ -89,16 +89,17 @@
               id="fechaNacimiento" 
               type="date" 
               formControlName="fechaNacimiento"
+              [max]="fechaMaxima"
             >
             @if (perfilForm.controls.fechaNacimiento.invalid && perfilForm.controls.fechaNacimiento.touched) {
-              <small class="error-hint">Selecciona tu fecha de nacimiento.</small>
+              <small class="error-hint">Ingresá una fecha de nacimiento válida.</small>
             }
           </div>
 
           <div class="form-group half">
             <label for="tipoSangre">Tipo de Sangre *</label>
             <select id="tipoSangre" formControlName="tipoSangre">
-              <option value="" disabled>-- Selecciona un grupo --</option>
+              <option value="" disabled>-- Elegí un grupo --</option>
               @for (tipo of tiposSangreDisponibles; track tipo) {
                 <option [value]="tipo">{{ tipo }}</option>
               }
@@ -133,7 +134,7 @@
               max="365"
             >
             @if (perfilForm.controls.diasVacaciones.invalid && perfilForm.controls.diasVacaciones.touched) {
-              <small class="error-hint">Ingresa un número válido de días de vacaciones.</small>
+              <small class="error-hint">Ingresá un número válido de días de vacaciones.</small>
             }
           </div>
         </div>
