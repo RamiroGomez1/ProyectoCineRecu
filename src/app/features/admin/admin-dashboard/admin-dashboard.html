@@ -290,7 +290,7 @@
               <td>{{ peli.titulo }}</td>
               <td>{{ peli.fecha_estreno ? (peli.fecha_estreno + 'T00:00:00' | date:'dd/MM/yyyy') : '-' }}</td>
               <td><input type="number" class="input-tabla" [value]="peli.precio_base" (change)="cambiarPrecioPelicula(peli, $event)"></td>
-              <td><input type="checkbox" [checked]="peli.visible !== false" (change)="cambiarVisibilidad(peli)"></td>
+              <td><input type="checkbox" [checked]="peli.visible !== false" (change)="cambiarVisibilidad(peli, $event)"></td>
             </tr>
           }
         </tbody>

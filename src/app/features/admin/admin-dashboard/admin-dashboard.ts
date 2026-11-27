@@ -316,14 +316,16 @@ export class AdminDashboardComponent implements OnInit {
     await this.registrarLog('Cartelera', `Se cambió la portada de "${peli.titulo}"`);
   }
 
-  async cambiarVisibilidad(peli: any) {
-    const res = await this.peliculaService.actualizarPelicula(peli.id, { visible: !peli.visible });
+  async cambiarVisibilidad(peli: any, event: Event) {
+    const visible = (event.target as HTMLInputElement).checked;
+    const res = await this.peliculaService.actualizarPelicula(peli.id, { visible });
     if (!res.exito) {
+      (event.target as HTMLInputElement).checked = !visible;
       this.modal.avisar(`Error: ${res.mensaje}`);
       return;
     }
-    this.listaPeliculas.update(lista => lista.map(p => p.id === peli.id ? { ...p, visible: !peli.visible } : p));
-    await this.registrarLog('Cartelera', `"${peli.titulo}" ${peli.visible ? 'se ocultó de' : 'se muestra en'} la cartelera`);
+    this.listaPeliculas.update(lista => lista.map(p => p.id === peli.id ? { ...p, visible } : p));
+    await this.registrarLog('Cartelera', `"${peli.titulo}" ${visible ? 'se muestra en' : 'se ocultó de'} la cartelera`);
   }
 
   async cambiarPrecioPelicula(peli: any, event: Event) {

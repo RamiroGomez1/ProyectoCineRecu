@@ -249,18 +249,6 @@ export class ResumenComponent implements OnInit {
         await this.authService.cargarDatosUsuario(user.id);
       }
 
-      const { data: peliActual } = await this.supabase
-        .from('peliculas')
-        .select('entradas_vendidas')
-        .eq('id', data.pelicula.id)
-        .single();
-
-      const totalVendidas = (peliActual?.entradas_vendidas || 0) + (data.asientos?.length || 1);
-      await this.supabase
-        .from('peliculas')
-        .update({ entradas_vendidas: totalVendidas })
-        .eq('id', data.pelicula.id);
-
       const urlQR = await QRCode.toDataURL(qrCodigo, { width: 250, margin: 1 });
       this.qrGenerado.set(urlQR);
 

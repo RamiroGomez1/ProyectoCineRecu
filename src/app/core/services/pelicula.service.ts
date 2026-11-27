@@ -129,12 +129,15 @@ export class PeliculasService {
   }
 
   async actualizarPelicula(id: string, cambios: any): Promise<{ exito: boolean; mensaje?: string }> {
-    const { error } = await this.supabase
+    const { data, error } = await this.supabase
       .from('peliculas')
       .update(cambios)
-      .eq('id', id);
+      .eq('id', id)
+      .select('id');
 
     if (error) return { exito: false, mensaje: error.message };
+    // si supabase no deja modificar (RLS) no tira error, solo no actualiza ninguna fila
+    if (!data || data.length === 0) return { exito: false, mensaje: 'No se pudo guardar el cambio (revisá los permisos de la tabla peliculas).' };
     return { exito: true };
   }
 
