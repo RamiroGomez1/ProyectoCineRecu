@@ -92,15 +92,6 @@ export class AuthService {
     return response;
   }
 
-  async signOut() {
-    const res = await this.supabase.auth.signOut();
-    this.currentUser.set(null);
-    this.currentSession.set(null);
-    this.currentUserData.set(null);
-    return res;
-  }
-}
-
 traducirError(mensaje: string): string {
     if (mensaje.includes('Invalid login credentials')) return 'Email o contraseña incorrectos.';
     if (mensaje.includes('Email not confirmed')) return 'Tenés que confirmar tu email antes de iniciar sesión.';
@@ -110,3 +101,12 @@ traducirError(mensaje: string): string {
     if (mensaje.includes('invalid')) return 'El email no es válido.';
     return 'Ocurrió un error, intentá de nuevo.';
   }
+
+  async signOut() {
+    const res = await this.supabase.auth.signOut();
+    this.currentUser.set(null);
+    this.currentSession.set(null);
+    this.currentUserData.set(null);
+    return res;
+  }
+}
