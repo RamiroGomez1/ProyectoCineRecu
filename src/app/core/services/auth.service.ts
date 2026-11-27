@@ -99,6 +99,7 @@ traducirError(mensaje: string): string {
     if (mensaje.includes('already registered')) return 'Ya existe una cuenta con ese email.';
     if (mensaje.includes('Password should be')) return 'La contraseña debe tener al menos 6 caracteres.';
     if (mensaje.includes('rate limit') || mensaje.includes('security purposes')) return 'Demasiados intentos, esperá unos minutos.';
+    if (mensaje.includes('Database error')) return 'No se pudo guardar el usuario en la base de datos.';
     if (mensaje.includes('invalid')) return 'El email no es válido.';
     return 'Ocurrió un error, intentá de nuevo.';
   }

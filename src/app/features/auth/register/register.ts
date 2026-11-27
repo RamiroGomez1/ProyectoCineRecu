@@ -67,17 +67,28 @@ export class RegisterComponent {
       }
 
       // la fila de usuarios la crea el trigger de supabase con los datos de arriba.
-      // si la confirmacion de mail esta desactivada ya hay sesion y lo completamos desde aca
+      // si la confirmacion de mail esta desactivada ya hay sesion y la guardamos completa desde aca
+      // (upsert por si el trigger no la creo)
       if (data.session) {
-        await this.supabaseService.client
+        const { error: errorUsuario } = await this.supabaseService.client
           .from('usuarios')
-          .update({
+          .upsert({
+            id: data.user.id,
+            email: email!,
+            nombre: nombre!,
+            apellido: apellido!,
             fecha_nacimiento: fechaNacimiento,
             tipo_sangre: tipoSangre,
             color_ojos: colorOjos,
-            dias_vacaciones: Number(diasVacaciones)
-          })
-          .eq('id', data.user.id);
+            dias_vacaciones: Number(diasVacaciones),
+            puntos_fidelidad: 0,
+            saldo_favor: 0,
+            rol: 'cliente'
+          });
+
+        if (errorUsuario) {
+          console.error('Error al guardar en la tabla usuarios:', errorUsuario.message);
+        }
         await this.authService.cargarDatosUsuario(data.user.id);
       }
 
@@ -91,6 +102,7 @@ export class RegisterComponent {
       }, 2000);
 
     } catch (error: any) {
+        console.error('Error al registrar:', error.message);
         this.errorMessage.set(this.authService.traducirError(error.message || ''));
     } finally {
       this.isLoading.set(false);
