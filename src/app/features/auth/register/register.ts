@@ -44,8 +44,12 @@ export class RegisterComponent {
     const { nombre, apellido, email, password, fechaNacimiento, tipoSangre, colorOjos, diasVacaciones } = this.registerForm.value;
 
     try {
-      const { data, error } = await this.authService.signUp(email!, password!, nombre!, apellido!);
-      if (error) throw error;
+        const { data, error } = await this.authService.signUp(email!, password!, nombre!, apellido!, {
+        fecha_nacimiento: fechaNacimiento,
+        tipo_sangre: tipoSangre,
+        color_ojos: colorOjos,
+        dias_vacaciones: Number(diasVacaciones)
+      });
 
       if (data.user) {
         const { error: insertError } = await this.supabaseService.client
