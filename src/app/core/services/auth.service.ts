@@ -69,14 +69,15 @@ export class AuthService {
       this.currentUserData.set(usuarioMapeado);
     }
   }
-  async signUp(email: string, password: string, nombre: string, apellido: string) {
+  async signUp(email: string, password: string, nombre: string, apellido: string, extra: any = {}) {
     return this.supabase.auth.signUp({
       email,
       password,
       options: {
         data: {
           nombre: nombre,
-          apellido: apellido
+          apellido: apellido,
+          ...extra
         }
       }
     });
