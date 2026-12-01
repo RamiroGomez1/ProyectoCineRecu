@@ -70,6 +70,12 @@ export class RegisterComponent {
       if (!data.session) {
         const { error: errorLogin } = await this.authService.signIn(email!, password!);
         if (errorLogin) {
+          console.error('Error al loguear despues del registro:', errorLogin.message);
+          // si no es por el mail sin confirmar mostramos el error y no lo mandamos al login
+          if (!errorLogin.message.includes('Email not confirmed')) {
+            this.errorMessage.set(this.authService.traducirError(errorLogin.message));
+            return;
+          }
           this.successMessage.set('¡Registro exitoso! Revisá tu mail para confirmar la cuenta y después iniciá sesión.');
           this.registerForm.reset();
           setTimeout(() => this.router.navigate(['/login']), 2000);

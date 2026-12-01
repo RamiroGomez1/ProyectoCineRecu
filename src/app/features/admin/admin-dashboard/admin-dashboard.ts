@@ -403,13 +403,13 @@ export class AdminDashboardComponent implements OnInit {
 
     let mensaje = `Se programaron ${resultado.creadas.length} funciones.`;
     if (resultado.sinSala.length > 0) {
-      mensaje += `\nNo había salas libres para: ${resultado.sinSala.map(f => f.replace('T', ' ').slice(0, 16)).join(', ')}`;
+      mensaje += `\nNo había salas libres para: ${resultado.sinSala.map(f => formatDate(f, 'dd/MM/yyyy HH:mm', 'en-US')).join(', ')}`;
     }
     this.modal.avisar(mensaje);
 
     if (resultado.creadas.length > 0) {
       const titulo = this.peliculaSeleccionadaFuncion()?.titulo;
-      await this.registrarLog('Alta de funciones', `${resultado.creadas.length} funciones de "${titulo}" (${resultado.creadas.map(c => c.sala + ' ' + c.fecha.replace('T', ' ').slice(0, 16)).join(', ')})`);
+      await this.registrarLog('Alta de funciones', `${resultado.creadas.length} funciones de "${titulo}" (${resultado.creadas.map(c => c.sala + ' ' + formatDate(c.fecha, 'dd/MM/yyyy HH:mm', 'en-US')).join(', ')})`);
     }
 
     this.funcionForm.reset({
