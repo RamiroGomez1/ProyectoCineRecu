@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import jsPDF from 'jspdf';
+import { formatDate } from '@angular/common';
 
 export interface FilaFacturacion {
   fecha: string;
@@ -55,7 +56,7 @@ export class ReportesService {
     const dias: { [fecha: string]: FilaFacturacion } = {};
 
     ventas.forEach(v => {
-      const fecha = new Date(v.fecha_compra).toLocaleDateString('es-AR');
+      const fecha = formatDate(v.fecha_compra, 'dd/MM/yyyy', 'en-US');
       if (!dias[fecha]) {
         dias[fecha] = { fecha, entradas: 0, total: 0 };
       }
@@ -116,7 +117,7 @@ export class ReportesService {
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(10);
       doc.setFont('helvetica', 'normal');
-      doc.text(`Fecha de emisión: ${new Date().toLocaleString('es-AR')}`, 20, 33);
+      doc.text(`Fecha de emisión: ${formatDate(new Date(), 'dd/MM/yyyy HH:mm', 'en-US')}`, 20, 33);
 
       doc.setDrawColor(34, 34, 59);
       doc.setLineWidth(0.5);

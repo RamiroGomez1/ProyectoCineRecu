@@ -9,6 +9,7 @@ import { PdfService } from '../../core/services/pdf.service';
 import { FidelizacionService } from '../../core/services/fidelizacion.service';
 import * as QRCode from 'qrcode';
 import { ModalService } from '../../core/services/modal.service';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-resumen',
@@ -255,7 +256,7 @@ export class ResumenComponent implements OnInit {
       this.datosTicket = {
         tituloPelicula: data?.pelicula?.titulo || 'Película',
         sala: data?.sala || 'Sala General',
-        fechaHora: data?.fecha_hora ? new Date(data.fecha_hora).toLocaleString('es-AR') : '',
+        fechaHora: data?.fecha_hora ? formatDate(data.fecha_hora, 'dd/MM/yyyy HH:mm', 'en-US') : '',
         asientos: data?.asientos || [],
         total: total,
         qrCodigo: qrCodigo,

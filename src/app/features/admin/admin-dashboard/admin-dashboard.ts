@@ -9,7 +9,7 @@ import { CuponesService, Cupon } from '../../../core/services/cupones.service';
 import { FidelizacionService } from '../../../core/services/fidelizacion.service';
 import { AuditoriaService } from '../../../core/services/auditoria.service';
 import { ProductoCandyBar } from '../../../core/models/producto.candybar.interface';
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 import { ModalService } from '../../../core/services/modal.service';
 
@@ -434,7 +434,7 @@ export class AdminDashboardComponent implements OnInit {
       this.modal.avisar(res.mensaje || 'No se pudo borrar la función.');
       return;
     }
-    await this.registrarLog('Baja de función', `Se borró la función de "${fun.peliculas?.titulo}" en ${fun.sala} (${fun.fecha_hora.replace('T', ' ').slice(0, 16)})`);
+    await this.registrarLog('Baja de función', `Se borró la función de "${fun.peliculas?.titulo}" en ${fun.sala} (${formatDate(fun.fecha_hora, 'dd/MM/yyyy HH:mm', 'en-US')})`);
     this.funciones.set(await this.cineService.obtenerFuncionesProgramadas());
   }
 

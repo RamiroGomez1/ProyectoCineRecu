@@ -66,40 +66,43 @@ export class RegisterComponent {
         return;
       }
 
-      // la fila de usuarios la crea el trigger de supabase con los datos de arriba.
-      // si la confirmacion de mail esta desactivada ya hay sesion y la guardamos completa desde aca
-      // (upsert por si el trigger no la creo)
-      if (data.session) {
-        const { error: errorUsuario } = await this.supabaseService.client
-          .from('usuarios')
-          .upsert({
-            id: data.user.id,
-            email: email!,
-            nombre: nombre!,
-            apellido: apellido!,
-            fecha_nacimiento: fechaNacimiento,
-            tipo_sangre: tipoSangre,
-            color_ojos: colorOjos,
-            dias_vacaciones: Number(diasVacaciones),
-            puntos_fidelidad: 0,
-            saldo_favor: 0,
-            rol: 'cliente'
-          });
-
-        if (errorUsuario) {
-          console.error('Error al guardar en la tabla usuarios:', errorUsuario.message);
+      // si supabase no devolvio sesion (confirmacion de mail activada) intentamos loguear igual
+      if (!data.session) {
+        const { error: errorLogin } = await this.authService.signIn(email!, password!);
+        if (errorLogin) {
+          this.successMessage.set('¡Registro exitoso! Revisá tu mail para confirmar la cuenta y después iniciá sesión.');
+          this.registerForm.reset();
+          setTimeout(() => this.router.navigate(['/login']), 2000);
+          return;
         }
-        await this.authService.cargarDatosUsuario(data.user.id);
       }
 
-      this.successMessage.set(data.session
-        ? '¡Registro exitoso! Ya podés iniciar sesión.'
-        : '¡Registro exitoso! Revisá tu mail para confirmar la cuenta y después iniciá sesión.');
+      // la fila de usuarios la crea el trigger de supabase con los datos de arriba.
+      // igual la guardamos completa desde aca (upsert por si el trigger no la creo)
+      const { error: errorUsuario } = await this.supabaseService.client
+        .from('usuarios')
+        .upsert({
+          id: data.user.id,
+          email: email!,
+          nombre: nombre!,
+          apellido: apellido!,
+          fecha_nacimiento: fechaNacimiento,
+          tipo_sangre: tipoSangre,
+          color_ojos: colorOjos,
+          dias_vacaciones: Number(diasVacaciones),
+          puntos_fidelidad: 0,
+          saldo_favor: 0,
+          rol: 'cliente'
+        });
+
+      if (errorUsuario) {
+        console.error('Error al guardar en la tabla usuarios:', errorUsuario.message);
+      }
+      await this.authService.cargarDatosUsuario(data.user.id);
+
+      // queda logueado y entra directo a la app
       this.registerForm.reset();
-      
-      setTimeout(() => {
-        this.router.navigate(['/login']);
-      }, 2000);
+      this.router.navigate(['/home']);
 
     } catch (error: any) {
         console.error('Error al registrar:', error.message);
