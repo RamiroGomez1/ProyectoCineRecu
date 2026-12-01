@@ -171,7 +171,7 @@
             <tr>
               <td>{{ compra.funciones?.peliculas?.titulo }}</td>
               <td>{{ compra.funciones?.fecha_hora | date:'dd/MM HH:mm' }}</td>
-              <td>{{ compra.asientos?.join(', ') }}</td>
+              <td>{{ compra.asientos.join(', ') }}</td>
               <td>${{ compra.total_pagar }}</td>
               <td>{{ compra.estado }}</td>
               <td>

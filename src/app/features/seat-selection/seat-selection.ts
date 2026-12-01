@@ -7,15 +7,8 @@ import { PeliculasService } from '../../core/services/pelicula.service';
 import { FidelizacionService } from '../../core/services/fidelizacion.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { ModalService } from '../../core/services/modal.service';
-
-export interface Butaca {
-  id: string;
-  fila: string;
-  numero: number;
-  tipo: 'normal' | 'discapacidad' | 'vip';
-  estado: 'libre' | 'ocupada' | 'seleccionada';
-  precio: number;
-}
+import { Funcion } from '../../core/models/funcion.interface';
+import { Asiento } from '../../core/models/asiento.interface';
 
 @Component({
   selector: 'app-seat-selection',
@@ -35,12 +28,12 @@ export class SeatSelectionComponent implements OnInit, OnDestroy {
   private fidelizacionService = inject(FidelizacionService);
 
   funcionId = signal<string>('');
-  funcion = signal<any>(null);
+  funcion = signal<Funcion | null>(null);
   cargando = signal(true);
 
   precioBase = signal<number>(4000);
-  sala = signal<Butaca[][]>([]);
-  asientosSeleccionados = signal<Butaca[]>([]);
+  sala = signal<Asiento[][]>([]);
+  asientosSeleccionados = signal<Asiento[]>([]);
   puntosEntrada = signal<number>(0);
 
   // si la funcion ya empezo o la pelicula todavia no tiene la venta abierta no se puede comprar
@@ -144,16 +137,16 @@ export class SeatSelectionComponent implements OnInit, OnDestroy {
     this.cargando.set(false);
   }
 
-  generarSala(ocupados: Set<string>): Butaca[][] {
+  generarSala(ocupados: Set<string>): Asiento[][] {
     const filas = ['A','B','C','D','E','F','G','H','I','J-K','L','M','N','O','P','Q','R','S','T'];
     const distribucionNormal = [4, 20, 4];
     const distribucionDiscapacidad = [2, 10, 2]; 
     const base = this.precioBase();
 
-    let matriz: Butaca[][] = [];
+    let matriz: Asiento[][] = [];
 
     filas.forEach(letra => {
-      let filaActual: Butaca[] = [];
+      let filaActual: Asiento[] = [];
       let numAsiento = 1;
       const esAccesible = letra === 'J-K';
       const esVip = ['R', 'S', 'T'].includes(letra); 
@@ -183,7 +176,7 @@ export class SeatSelectionComponent implements OnInit, OnDestroy {
     return matriz;
   }
 
-  async seleccionarButaca(butaca: Butaca) {
+  async seleccionarButaca(butaca: Asiento) {
     if (butaca.estado === 'ocupada') return;
 
     const user = this.authService.currentUser();

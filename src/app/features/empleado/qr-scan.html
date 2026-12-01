@@ -35,7 +35,7 @@
     <div class="detalle-reserva">
       @if (modo() === 'entrada') {
         <p><strong>{{ reserva.funciones?.peliculas?.titulo }}</strong> - {{ reserva.funciones?.sala }}</p>
-        <p>Butacas: {{ reserva.asientos?.join(', ') }}</p>
+        <p>Butacas: {{ reserva.asientos.join(', ') }}</p>
       } @else {
         <ul>
           @for (item of reserva.items_candy; track item.nombre) {

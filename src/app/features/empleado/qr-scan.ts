@@ -3,6 +3,7 @@ import { SupabaseService } from '../../core/services/supabase.service';
 import { AuditoriaService } from '../../core/services/auditoria.service';
 import { AuthService } from '../../core/services/auth.service';
 import jsQR from 'jsqr';
+import { Reserva } from '../../core/models/reserva.interface';
 
 @Component({
   selector: 'app-qr-scanner',
@@ -19,7 +20,7 @@ export class QrScannerComponent implements OnDestroy {
   modo = signal<'entrada' | 'candy'>('entrada');
   codigoManual = signal('');
   mensajeValidacion = signal<{ texto: string, tipo: 'exito' | 'error' } | null>(null);
-  reservaValidada = signal<any>(null);
+  reservaValidada = signal<Reserva | null>(null);
 
   // camara del celular para leer el QR
   video = viewChild<ElementRef<HTMLVideoElement>>('video');
@@ -120,7 +121,7 @@ export class QrScannerComponent implements OnDestroy {
     this.codigoManual.set('');
   }
 
-  async validarEntrada(reserva: any) {
+  async validarEntrada(reserva: Reserva) {
     if (reserva.estado === 'usada') {
       this.mensajeValidacion.set({ texto: 'Esta entrada ya fue validada previamente.', tipo: 'error' });
       return;
@@ -141,7 +142,7 @@ export class QrScannerComponent implements OnDestroy {
     await this.registrarLog('Validación QR entrada', `Entrada validada de la reserva ID: ${reserva.id}`);
   }
 
-  async validarCandy(reserva: any) {
+  async validarCandy(reserva: Reserva) {
     if (!reserva.items_candy || reserva.items_candy.length === 0) {
       this.mensajeValidacion.set({ texto: 'Esta compra no tiene productos del Candy Bar.', tipo: 'error' });
       return;

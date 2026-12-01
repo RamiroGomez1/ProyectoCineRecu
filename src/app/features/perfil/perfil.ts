@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { SupabaseService } from '../../core/services/supabase.service';
 import { Usuario } from '../../core/models/usuario.interface';
+import { Reserva } from '../../core/models/reserva.interface';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FidelizacionService } from '../../core/services/fidelizacion.service';
 import { ModalService } from '../../core/services/modal.service';
@@ -29,7 +30,7 @@ export class PerfilComponent implements OnInit {
   mensajeExito = signal<string | null>(null);
   mensajeError = signal<string | null>(null);
 
-  compras = signal<any[]>([]);
+  compras = signal<Reserva[]>([]);
   canjes = signal<any[]>([]);
 
   fechaMaxima = new Date().toLocaleDateString('en-CA');
@@ -58,20 +59,21 @@ export class PerfilComponent implements OnInit {
       .select('id, estado, total_pagar, asientos, fecha_compra, funciones(fecha_hora, peliculas(titulo))')
       .eq('usuario_id', user.id)
       .in('estado', ['confirmada', 'usada', 'cancelada'])
-      .order('fecha_compra', { ascending: false });
+      .order('fecha_compra', { ascending: false })
+      .overrideTypes<Reserva[], { merge: false }>();
 
     this.compras.set(data || []);
     this.canjes.set(await this.fidelizacionService.obtenerCanjes(user.id));
   }
 
   // se puede cancelar hasta 2 horas antes de la funcion
-  sePuedeCancelar(compra: any): boolean {
+  sePuedeCancelar(compra: Reserva): boolean {
     if (compra.estado !== 'confirmada' || !compra.funciones) return false;
     const horaFuncion = new Date(compra.funciones.fecha_hora).getTime();
     return horaFuncion - Date.now() >= 2 * 60 * 60 * 1000;
   }
 
-  async cancelarCompra(compra: any) {
+  async cancelarCompra(compra: Reserva) {
     const user = this.authService.currentUser();
     if (!user) return;
     if (!(await this.modal.confirmar(`¿Cancelar la compra? Se te van a acreditar $${compra.total_pagar} de saldo a favor.`))) return;

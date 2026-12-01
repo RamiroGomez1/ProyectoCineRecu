@@ -7,6 +7,7 @@ import { ResenasService, ResenaItem } from '../../core/services/resenas.service'
 import { SupabaseService } from '../../core/services/supabase.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ModalService } from '../../core/services/modal.service';
+import { Funcion } from '../../core/models/funcion.interface';
 
 @Component({
   selector: 'app-movie-detail',
@@ -25,7 +26,7 @@ export class MovieDetailComponent implements OnInit {
   private supabase = inject(SupabaseService).client;
 
   pelicula = signal<any>(null);
-  funciones = signal<any[]>([]);
+  funciones = signal<Funcion[]>([]);
   resenas = signal<ResenaItem[]>([]);
   promedioResenas = signal<number>(0);
   cargando = signal(true);
@@ -82,7 +83,7 @@ async cargarPeliculaYResenas(id: string) {
   }
 }
 
-  precioFuncion(fun: any): number {
+  precioFuncion(fun: Funcion): number {
     return this.peliculaService.precioEntrada(this.pelicula(), fun.precio);
   }
 
