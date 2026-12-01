@@ -6,6 +6,7 @@ import { SupabaseService } from '../../core/services/supabase.service';
 import { ResenasService } from '../../core/services/resenas.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ModalService } from '../../core/services/modal.service';
+import { PortadaRespaldoDirective } from '../../shared/directives/portada-respaldo.directive';
 
 export interface PeliculaVista {
   reservaId: string;
@@ -20,7 +21,7 @@ export interface PeliculaVista {
 @Component({
   selector: 'app-mis-peliculas',
   standalone: true,
-  imports: [ReactiveFormsModule, DatePipe, RouterLink],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink, PortadaRespaldoDirective],
   templateUrl: './mis-peliculas.html',
   styleUrl: './mis-peliculas.css'
 })

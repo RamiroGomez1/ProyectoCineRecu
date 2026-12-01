@@ -8,11 +8,13 @@ import { SupabaseService } from '../../core/services/supabase.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ModalService } from '../../core/services/modal.service';
 import { Funcion } from '../../core/models/funcion.interface';
+import { DuracionPipe } from '../../shared/pipes/duracion.pipe';
+import { PortadaRespaldoDirective } from '../../shared/directives/portada-respaldo.directive';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [RouterLink, DatePipe, FormsModule],
+  imports: [RouterLink, DatePipe, FormsModule, DuracionPipe, PortadaRespaldoDirective],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.css'
 })

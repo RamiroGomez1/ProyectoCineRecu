@@ -5,11 +5,12 @@ import { PeliculasService } from '../../core/services/pelicula.service';
 import { AuthService } from '../../core/services/auth.service';
 import { AlertasService } from '../../core/services/alertas.service';
 import { ModalService } from '../../core/services/modal.service';
+import { PortadaRespaldoDirective } from '../../shared/directives/portada-respaldo.directive';
 
 @Component({
   selector: 'app-proximamente',
   standalone: true,
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, PortadaRespaldoDirective],
   templateUrl: './proximamente.html',
   styleUrl: './proximamente.css'
 })

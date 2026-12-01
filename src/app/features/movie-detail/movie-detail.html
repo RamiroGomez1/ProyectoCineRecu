@@ -6,7 +6,8 @@
   } @else if (pelicula()) {
     <div class="detail-card">
       <img 
-        [src]="pelicula().portada_url || 'icons/sin-portada.svg'" 
+        [src]="pelicula().portada_url || 'icons/sin-portada.svg'"
+        appPortadaRespaldo
         [alt]="pelicula().titulo" 
         class="detail-cover"
       >
@@ -26,7 +27,7 @@
         </p>
         
         <div class="tech-specs">
-          <p><strong>Duración:</strong> {{ pelicula().duracion_minutos }} min</p>
+          <p><strong>Duración:</strong> {{ pelicula().duracion_minutos | duracion }}</p>
           <p><strong>Formatos:</strong> {{ pelicula().formato }}</p>
           <p><strong>Idioma:</strong> {{ pelicula().idioma }}</p>
           <p><strong>Clasificación:</strong> {{ pelicula().clasificacion_edad > 0 ? '+' + pelicula().clasificacion_edad : 'ATP' }}</p>

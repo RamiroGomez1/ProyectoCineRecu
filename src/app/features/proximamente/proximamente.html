@@ -8,7 +8,7 @@
     <div class="movies-grid">
       @for (peli of peliculasFuturas(); track peli.id) {
         <div class="movie-card">
-          <img [src]="peli.portada_url || 'icons/sin-portada.svg'" alt="Portada de {{ peli.titulo }}">
+          <img [src]="peli.portada_url || 'icons/sin-portada.svg'" appPortadaRespaldo alt="Portada de {{ peli.titulo }}">
           <div class="card-content">
             <h3>{{ peli.titulo }}</h3>
             <p class="fecha-estreno">Estreno: {{ peli.fecha_estreno + 'T00:00:00' | date:'dd/MM/yyyy' }}</p>

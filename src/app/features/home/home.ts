@@ -4,11 +4,12 @@ import { RouterLink } from '@angular/router';
 import { PeliculasService } from '../../core/services/pelicula.service';
 import { AuthService } from '../../core/services/auth.service';
 import { AlertasService } from '../../core/services/alertas.service';
+import { PortadaRespaldoDirective } from '../../shared/directives/portada-respaldo.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, PortadaRespaldoDirective],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

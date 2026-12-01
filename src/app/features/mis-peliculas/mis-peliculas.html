@@ -7,7 +7,7 @@
     <div class="mis-peliculas-grid">
       @for (peli of peliculas(); track peli.reservaId) {
         <div class="pelicula-vista">
-          <img [src]="peli.portadaUrl || 'icons/sin-portada.svg'" [alt]="peli.titulo" class="cover">
+          <img [src]="peli.portadaUrl || 'icons/sin-portada.svg'" appPortadaRespaldo [alt]="peli.titulo" class="cover">
           <div class="info">
             <h3>{{ peli.titulo }}</h3>
             <p class="fecha">La viste el {{ peli.fecha | date:'dd/MM/yyyy HH:mm' }}</p>

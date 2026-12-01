@@ -22,6 +22,7 @@
       <div class="movie-card highlight-card">
         <img
           [src]="peli.portada_url || 'icons/sin-portada.svg'"
+          appPortadaRespaldo
           [alt]="peli.titulo">
         <div class="card-content">
           <h3>{{ peli.titulo }}</h3>
@@ -66,6 +67,7 @@
       <div class="movie-card">
         <img
           [src]="peli.portada_url || 'icons/sin-portada.svg'"
+          appPortadaRespaldo
           [alt]="peli.titulo">
         <div class="card-content">
           <h3>{{ peli.titulo }}</h3>
